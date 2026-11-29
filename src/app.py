@@ -29,9 +29,12 @@ except Exception:
 st.sidebar.header("Filter Criteria")
 categories = ["All"] + sorted(df["category"].unique().tolist())
 selected_category = st.sidebar.selectbox("Retail Category", categories)
-
 filtered_df = df if selected_category == "All" else df[df["category"] == selected_category]
 
+stores = ["All"] + sorted(filtered_df["store_name"].unique().tolist())
+selected_store = st.sidebar.selectbox("Store Location", stores)
+if selected_store != "All":
+    filtered_df = filtered_df[filtered_df["store_name"] == selected_store]
 st.sidebar.markdown("---")
 st.sidebar.subheader("Export Report")
 csv_data = filtered_df.to_csv(index=False).encode("utf-8")
