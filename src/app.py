@@ -105,6 +105,17 @@ weekend_df["Day_Type"] = weekend_df["timestamp"].dt.dayofweek.apply(
 )
 day_type_summary = weekend_df.groupby("Day_Type")["footfall"].sum()
 st.bar_chart(day_type_summary)
+# Time-of-Day Peak Window Breakdown
+st.subheader("Footfall by Time-of-Day Window")
+slot_df = filtered_df.copy()
+slot_df["Time_Window"] = pd.cut(
+    slot_df["timestamp"].dt.hour,
+    bins=[0, 11, 16, 20, 24],
+    labels=["Morning (8-11)", "Afternoon (12-16)", "Evening Peak (17-20)", "Night (21+)"],
+    right=False
+)
+slot_summary = slot_df.groupby("Time_Window", observed=False)["footfall"].sum()
+st.bar_chart(slot_summary)
 # Average Dwell Time by Store Chart
 st.subheader("Average Dwell Time by Store (Minutes)")
 dwell_chart_data = leaderboard.set_index("store_name")["Avg_Dwell_Mins"]
