@@ -133,3 +133,8 @@ try:
     st.dataframe(forecast_df, use_container_width=True, hide_index=True)
 except FileNotFoundError:
     st.info("Run `py -3.11 src/forecaster.py` to generate 7-day footfall predictions.")
+
+# Category-Wise Footfall Distribution
+st.subheader("Total Footfall by Retail Category")
+category_summary = filtered_df.groupby("category")["footfall"].sum().sort_values(ascending=False)
+st.bar_chart(category_summary)
