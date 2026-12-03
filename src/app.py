@@ -138,3 +138,7 @@ except FileNotFoundError:
 st.subheader("Total Footfall by Retail Category")
 category_summary = filtered_df.groupby("category")["footfall"].sum().sort_values(ascending=False)
 st.bar_chart(category_summary)
+# Daily Footfall Trend Over Time
+st.subheader("Daily Footfall Trend Over Time")
+daily_trend = filtered_df.groupby(filtered_df["timestamp"].dt.date)["footfall"].sum()
+st.line_chart(daily_trend)
