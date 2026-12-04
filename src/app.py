@@ -142,3 +142,12 @@ st.bar_chart(category_summary)
 st.subheader("Daily Footfall Trend Over Time")
 daily_trend = filtered_df.groupby(filtered_df["timestamp"].dt.date)["footfall"].sum()
 st.line_chart(daily_trend)
+# Store Dwell Time Range Summary (Min, Avg, Max)
+st.subheader("Store Dwell Time Distribution (Minutes)")
+dwell_stats = filtered_df.groupby(["store_name", "category"])["dwell_time_mins"].agg(
+    Min_Dwell="min",
+    Avg_Dwell="mean",
+    Max_Dwell="max"
+).reset_index()
+dwell_stats["Avg_Dwell"] = dwell_stats["Avg_Dwell"].round(1)
+st.dataframe(dwell_stats, use_container_width=True, hide_index=True)
