@@ -151,3 +151,12 @@ dwell_stats = filtered_df.groupby(["store_name", "category"])["dwell_time_mins"]
 ).reset_index()
 dwell_stats["Avg_Dwell"] = dwell_stats["Avg_Dwell"].round(1)
 st.dataframe(dwell_stats, use_container_width=True, hide_index=True)
+# Automated Traffic Highlights
+st.subheader("Key Mobility Insights")
+top_store = leaderboard.iloc[0]["store_name"]
+top_store_visits = int(leaderboard.iloc[0]["Total_Footfall"])
+busiest_day = filtered_df.groupby("day_of_week")["footfall"].sum().idxmax()
+
+insight_col1, insight_col2 = st.columns(2)
+insight_col1.success(f"Top Performing Store: {top_store} ({top_store_visits:,} total visits)")
+insight_col2.info(f"Busiest Day of the Week: {busiest_day}")
